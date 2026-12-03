@@ -20,8 +20,8 @@ plots is shipped in `retrievals/example_runs/`.
 
 | Item | Shows | Notebook |
 |---|---|---|
-| Table, Sec. 3.1 | Baseline parameters | The `DEFAULT_*` settings of [`hyperphase/defaults.py`](../hyperphase/defaults.py), each with its rationale. |
-| Table, Sec. 3.2 | The planets of this study | `PAPER_PLANETS` in [`hyperphase/paper.py`](../hyperphase/paper.py) and the curated parameters in [`inputs/planets/curated_planets.csv`](../inputs/planets/curated_planets.csv), with the published source of each value. The ESM is Eq. 4 of Kempton et al. (2018) with the curated parameters ([`inputs/exoplanet_archive/ExoArchive_customcols.py`](../inputs/exoplanet_archive/ExoArchive_customcols.py) computes it from archive values); $\gamma_{\rm f}$ and $\gamma_{\rm t}$ from `PlanetParams.terminator_penumbra` and `terminator_nightside`; $\sigma_{\rm 1\,min}$ from `hyperphase.noise.rms_1min`. |
+| Table, Sec. 3.1 | Baseline parameters | The `DEFAULT_*` settings of [`src/hyperphase/defaults.py`](../src/hyperphase/defaults.py), each with its rationale. |
+| Table, Sec. 3.2 | The planets of this study | `PAPER_PLANETS` in [`src/hyperphase/paper.py`](../src/hyperphase/paper.py) and the curated parameters in [`inputs/planets/curated_planets.csv`](../inputs/planets/curated_planets.csv), with the published source of each value. The ESM is Eq. 4 of Kempton et al. (2018) with the curated parameters ([`inputs/exoplanet_archive/ExoArchive_customcols.py`](../inputs/exoplanet_archive/ExoArchive_customcols.py) computes it from archive values); $\gamma_{\rm f}$ and $\gamma_{\rm t}$ from `PlanetParams.terminator_penumbra` and `terminator_nightside`; $\sigma_{\rm 1\,min}$ from `hyperphase.noise.rms_1min`. |
 
 ## Section 4: Results
 
@@ -39,7 +39,7 @@ plots is shipped in `retrievals/example_runs/`.
 
 | Item | Shows | Notebook |
 |---|---|---|
-| Figure, App. A.1 | Integration geometry: a cross section (a) and the star seen from the surface (b, c) | (a) is a drawing; (b, c) are not in a notebook. The integral itself is `insolation_hyperillum` in [`hyperphase/irradiance.py`](../hyperphase/irradiance.py). |
+| Figure, App. A.1 | Integration geometry: a cross section (a) and the star seen from the surface (b, c) | (a) is a drawing; (b, c) are not in a notebook. The integral itself is `insolation_hyperillum` in [`src/hyperphase/irradiance.py`](../src/hyperphase/irradiance.py). |
 | Figure, App. A.1 | Edge of the fully illuminated zone and terminator against $a/R_\star$ | [`forward_model/01_irradiance.ipynb`](../forward_model/01_irradiance.ipynb) §3 |
 | Table, App. A.5 | Published treatments of the extended-source irradiance | From the literature. |
 | Figure, App. A.5 | Comparison with InstellCa and with the small-disk approximation of Kopal (1954) | [`validation/instellca_comparison.ipynb`](../validation/instellca_comparison.ipynb) §6; its §1 runs InstellCa. |

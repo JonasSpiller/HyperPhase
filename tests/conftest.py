@@ -13,7 +13,7 @@ import pytest
 
 os.environ.setdefault("MPLBACKEND", "Agg")
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))      # also without `pip install -e .`
+sys.path.insert(0, str(ROOT / "src"))      # also without `pip install -e .`
 with contextlib.redirect_stdout(io.StringIO()):  # mute fspiderman's "looking for fspidermanrc file"
     import fspiderman  # noqa: F401
 

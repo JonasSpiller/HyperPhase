@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[2]   # src/hyperphase/paths.py
 DATA_DIR = Path(os.environ.get("HYPERPHASE_DATA", REPO_ROOT / "inputs")).expanduser()
 FILTER_DIR = DATA_DIR / "filters" / "Spiderman"            # throughput files (format: bands.load_filter)
 BANDS_TABLE = DATA_DIR / "filters" / "bands.csv"            # band edges, throughput file and PandExo mode of every band

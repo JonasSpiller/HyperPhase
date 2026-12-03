@@ -24,10 +24,10 @@ test = ["pytest"]
 [project.urls]
 Repository = "https://github.com/JonasSpiller/HyperPhase"
 
-# The package hyperphase/ reads its data (filters, planet and band tables, stellar spectra, PandExo cache) from inputs/ of the repository
+# The package src/hyperphase/ reads its data (filters, planet and band tables, stellar spectra, PandExo cache) from inputs/ of the repository
 # (hyperphase.paths; HYPERPHASE_DATA points elsewhere), so install with `pip install -e .` (editable) rather than `pip install .`.
 [tool.setuptools.packages.find]
-include = ["hyperphase*"]
+where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

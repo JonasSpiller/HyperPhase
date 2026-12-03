@@ -119,7 +119,7 @@ def _cube():
 
 def _bracket(x, nodes, name):
     """Bracketing node indices and the linear weight of the upper one; an exact node gives (i, i, 0)."""
-    if not nodes[0] - 1e-9 <= x <= nodes[-1] + 1e-9: raise ValueError(f"NewEra cube: {name} = {x} outside [{nodes[0]}, {nodes[-1]}]; widen CUBE_* in hyperphase/newera.py and rebuild")
+    if not nodes[0] - 1e-9 <= x <= nodes[-1] + 1e-9: raise ValueError(f"NewEra cube: {name} = {x} outside [{nodes[0]}, {nodes[-1]}]; widen CUBE_* in src/hyperphase/newera.py and rebuild")
     i = int(np.clip(np.searchsorted(nodes, x) - 1, 0, nodes.size - 2))
     w = (x - nodes[i]) / (nodes[i + 1] - nodes[i])
     if w < 1e-9: return i, i, 0.

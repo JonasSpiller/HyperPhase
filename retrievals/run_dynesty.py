@@ -5,16 +5,16 @@ import traceback
 
 
 def _repo_root(start):
-    """The repository root: the first parent of `start` that holds hyperphase/. Copies of this script (e.g. the run files in paper_runs/ and its done/ folder) then run from any depth."""
+    """The repository root: the first parent of `start` that holds src/hyperphase/. Copies of this script (e.g. the run files in paper_runs/ and its done/ folder) then run from any depth."""
     d = os.path.abspath(start)
-    while not os.path.isdir(os.path.join(d, "hyperphase")):
+    while not os.path.isdir(os.path.join(d, "src", "hyperphase")):
         parent = os.path.dirname(d)
-        if parent == d: raise FileNotFoundError(f"no hyperphase/ folder above {start}")
+        if parent == d: raise FileNotFoundError(f"no src/hyperphase/ folder above {start}")
         d = parent
     return d
 
 REPO_ROOT = _repo_root(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, REPO_ROOT)
+sys.path.insert(0, os.path.join(REPO_ROOT, "src"))   # the package, also without `pip install -e .`
 import contextlib, io
 with contextlib.redirect_stdout(io.StringIO()):   # mute "looking for spidermanrc..." in every process
     import fspiderman as sp
@@ -38,9 +38,9 @@ from hyperphase.retrieval.storage import dataset_tag, load_fit, run_subfolder, s
 # Planet data
 planet = hi_planets_by_name("TOI-2431 b") # "TOI-2431 b", "K2-141 b", "TOI-2260 b", "K2-157 b", KOI-1843.03
 
-u, u_bol = DEFAULT_U, DEFAULT_U_BOL   # transit and irradiance limb darkening (baseline settings, hyperphase/defaults.py)
+u, u_bol = DEFAULT_U, DEFAULT_U_BOL   # transit and irradiance limb darkening (baseline settings, src/hyperphase/defaults.py)
 
-A_B_true = DEFAULT_A_B   # injected Bond albedo (baseline settings, hyperphase/defaults.py)
+A_B_true = DEFAULT_A_B   # injected Bond albedo (baseline settings, src/hyperphase/defaults.py)
 
 A_model = ConstantBandAlbedo(DEFAULT_A)   # band-integrated albedo A of the reflected light, independent of A_B
 
@@ -67,7 +67,7 @@ n_orbits = DEFAULT_N_ORBITS # number of orbits observed
 
 sigma_1min_scaling = 1. # scale the noise level
 
-# Priors (uniform, the shared ranges of hyperphase/defaults.py); ParameterSet fixes the column order of theta and of res.samples. One baseline per detector:
+# Priors (uniform, the shared ranges of src/hyperphase/defaults.py); ParameterSet fixes the column order of theta and of res.samples. One baseline per detector:
 # "offset" for a single band, "offset_<label>" per detector of a joint fit (labels: bands.detector_label, e.g. NRS1, NRS2).
 _A_B = Parameter("A_B", Uniform(*A_B_BOUNDS), r"$A_B$")
 _F   = Parameter("F",   Uniform(*F_BOUNDS), r"$F$")

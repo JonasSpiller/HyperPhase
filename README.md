@@ -32,8 +32,8 @@ The thermal phase curves use [fSPIDERMAN](https://github.com/JonasSpiller/fSPIDE
 fixes for numpy ≥ 2, a faster light curve, a corrected band integration, a temperature-map interpolation that keeps a 0 K nightside at
 0 K, and errors that raise Python exceptions where SPIDERMAN ends the process (a planet inside its star). It is a C extension, so building it
 needs a C compiler. To use an existing environment instead, install fSPIDERMAN from its repository and this repository with `pip install -e .`
-(editable: the package `hyperphase` reads its data from `inputs/` of the repository; the environment variable `HYPERPHASE_DATA` points it
-elsewhere, see `hyperphase/paths.py`).
+(editable: the package `hyperphase` in `src/` reads its data from `inputs/` of the repository; the environment variable `HYPERPHASE_DATA` points it
+elsewhere, see `src/hyperphase/paths.py`).
 
 Data that are not in the repository:
 
@@ -113,8 +113,8 @@ modified catalogued planet keeps the catalogued noise. Give such a configuration
 - **"Joint"** means two things: the fit of $A_B$ and $F$ together (`fit_redist`, the `_J` columns of the tables), and the fit of several detectors
   with one $A_B$ (`JointGaussianLogL`, the mode `"JWST_NIRSpec.G395H_joint"` of NRS1 and NRS2).
 - **Baseline settings** (albedos, emissivities, limb darkening, orbits, bins, map resolution, stellar model) and the fit ranges are defined once,
-  in `hyperphase/defaults.py` (`DEFAULT_*`, `A_B_BOUNDS`, ...), and are the default of every function argument. The paper's planet sample, the
-  published uncertainties of its reference planets and its fit list are in `hyperphase/paper.py` (`PAPER_PLANETS`, `GEOMETRY_SIGMA`, ...).
+  in `src/hyperphase/defaults.py` (`DEFAULT_*`, `A_B_BOUNDS`, ...), and are the default of every function argument. The paper's planet sample, the
+  published uncertainties of its reference planets and its fit list are in `src/hyperphase/paper.py` (`PAPER_PLANETS`, `GEOMETRY_SIGMA`, ...).
 - **Data tables.** The curated planet parameters (`inputs/planets/curated_planets.csv`, with the published source of each value, taking precedence over
   the archive), the bands (`inputs/filters/bands.csv`) and the per-planet noise exceptions (`inputs/noise/`: bands without a PandExo mode, modes a
   planet cannot be observed in, bands observable only in part) are CSV files, read when the package is imported.
@@ -123,7 +123,7 @@ modified catalogued planet keeps the catalogued noise. Give such a configuration
 
 | Folder | Contents |
 |---|---|
-| `hyperphase/` | The package, in layers (a module imports only from its own layer or the layers before it). Settings and data: `defaults` (baseline settings, fit ranges), `paths` (where the data live), `bands` (observing bands). Forward model: `planet` (`PlanetParams`), `irradiance` (extended- and point-source irradiance, heat redistribution, temperature maps), `stellar` (Planck functions, stellar spectra, SPIDERMAN's stellar grid, brightness temperatures, limb darkening), `newera` (the NewEra cube), `orbit`, `roche`, `transit` (batman), `phasecurve` (thermal and reflected phase curves). Catalogue and fit model: `targets` (archive and curated planets), `noise` (PandExo), `model` (`FittingConfig`, `model_pcurve`). Analyses: `bias` (noiseless fits, Fisher uncertainties, evidence, nuisance parameters, maps, per-planet tables, sweeps), `retrieval` (simulated data, priors, likelihoods, dynesty, stored runs and their predictions). Figures: `plotting`. Also `paper` (the paper's configuration) and `validation` (alternative irradiance integrators). |
+| `src/hyperphase/` | The package, in layers (a module imports only from its own layer or the layers before it). Settings and data: `defaults` (baseline settings, fit ranges), `paths` (where the data live), `bands` (observing bands). Forward model: `planet` (`PlanetParams`), `irradiance` (extended- and point-source irradiance, heat redistribution, temperature maps), `stellar` (Planck functions, stellar spectra, SPIDERMAN's stellar grid, brightness temperatures, limb darkening), `newera` (the NewEra cube), `orbit`, `roche`, `transit` (batman), `phasecurve` (thermal and reflected phase curves). Catalogue and fit model: `targets` (archive and curated planets), `noise` (PandExo), `model` (`FittingConfig`, `model_pcurve`). Analyses: `bias` (noiseless fits, Fisher uncertainties, evidence, nuisance parameters, maps, per-planet tables, sweeps), `retrieval` (simulated data, priors, likelihoods, dynesty, stored runs and their predictions). Figures: `plotting`. Also `paper` (the paper's configuration) and `validation` (alternative irradiance integrators). |
 | `forward_model/` | The forward model, in notebooks numbered in reading order: irradiance and illumination zones, thermal, reflected and full phase curves, heat redistribution, the nightside signal. |
 | `bias_analysis/` | The noiseless analysis, in notebooks numbered in reading order: albedo bias and spurious redistribution for single planets, over $(a/R_\star, T_{\rm eff})$ and for the planet sample; predicted Bayes factors; nuisance parameters; planets at their Roche limit; unconfirmed TESS candidates. |
 | `retrievals/` | Nested-sampling retrievals: `run_dynesty.py` (one run), `paper_runs/` (every retrieval of the paper), `example_runs/` (three stored retrievals of TOI-2431 b), and numbered notebooks that inspect a stored run, validate the sampler and compare the retrievals with their predictions. |

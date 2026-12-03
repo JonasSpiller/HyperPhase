@@ -131,7 +131,7 @@ SHORT_ROUNDING = {
 
 
 # --------------------------------------------------------------------------
-# Helpers  (the physics helpers planck_ratio, transit_duration_t14 and roche_radius_over_r1 come from hyperphase/stellar.py and orbit.py)
+# Helpers  (the physics helpers planck_ratio, transit_duration_t14 and roche_radius_over_r1 come from src/hyperphase/stellar.py and orbit.py)
 # --------------------------------------------------------------------------
 
 def symmetric_sigma(df, base):

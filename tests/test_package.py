@@ -16,7 +16,7 @@ from hyperphase.model import FittingConfig, with_planet
 from hyperphase.phasecurve import Louden_PhaseCurve
 from hyperphase.targets import CUSTOM, hi_planets_by_name, register_planet
 
-PACKAGE = Path(__file__).resolve().parents[1] / "hyperphase"
+PACKAGE = Path(__file__).resolve().parents[1] / "src" / "hyperphase"
 # A module imports only from its own layer or the layers before it.
 LAYERS = [{"defaults", "paths", "_util", "bands", "parallel"},
           {"planet", "orbit", "roche", "irradiance", "stellar", "newera", "transit", "phasecurve", "validation"},
@@ -73,7 +73,7 @@ def test_the_default_stellar_model_follows_the_environment(root):
     """HYPERPHASE_STELLAR_MODEL sets the default star of every function and configuration, and an unknown name raises. The defaults are bound
     at import, so each value gets a process of its own."""
     def run(value):
-        return subprocess.run([sys.executable, "-c", STELLAR_MODEL_DEFAULTS, str(root)], cwd=root, capture_output=True, text=True, timeout=300,
+        return subprocess.run([sys.executable, "-c", STELLAR_MODEL_DEFAULTS, str(root / "src")], cwd=root, capture_output=True, text=True, timeout=300,
                               env={**os.environ, "HYPERPHASE_STELLAR_MODEL": value})
     assert run("blackbody").stdout.split()[-2:] == ["blackbody", "blackbody"]
     assert "HYPERPHASE_STELLAR_MODEL" in run("bb").stderr
